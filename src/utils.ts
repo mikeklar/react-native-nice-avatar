@@ -1,31 +1,27 @@
 import type {
   AvatarFullConfig,
-  EarSizeType,
-  EyeBrowStyleType,
   EyeStyleType,
   GenConfigFunc,
-  GlassesStyleType,
-  HairStyleManType,
-  HairStyleWomanType,
-  HatStyleType,
+  HeadStyleType,
+  HairStyleType,
   MouthStyleType,
-  NoseStyleType,
-  SexType,
-  ShirtStyleType,
+  OutfitStyleType,
+  AccessoryStyleType,
 } from './types';
 import {
-  EarSize,
-  EyeBrowStyle,
   EyeStyle,
-  GlassesStyle,
-  HairStyleMan,
-  HairStyleWoman,
-  HatStyle,
+  HeadStyle,
+  HairStyle,
   MouthStyle,
-  NoseStyle,
-  Sex,
-  ShirtStyle,
+  OutfitStyle,
+  AccessoryStyle,
 } from './types';
+import {
+  hairColors,
+  skinTones,
+  accentColors,
+  getBaseColors,
+} from './constants/colors';
 
 /**
  * Pick random one from the list
@@ -34,10 +30,12 @@ interface PickRandomOpt<T> {
   avoidList?: T[];
   usually?: T[];
 }
+
 type PickRandomFromList = <T>(
   data: T[],
   opt?: PickRandomOpt<T | undefined>
 ) => T;
+
 export const pickRandomFromList: PickRandomFromList = (
   data,
   { avoidList = [], usually = [] } = {}
@@ -52,184 +50,82 @@ export const pickRandomFromList: PickRandomFromList = (
     .reduce((acc, cur) => acc.concat(new Array(15).fill(cur)), [] as any[]);
   myData = myData.concat(usuallyData);
 
-  // Pick randon one from the list
+  // Pick random one from the list
   const amount = myData.length;
   const randomIdx = Math.floor(Math.random() * amount);
   return myData[randomIdx];
 };
 
 /**
- * Gennerate avatar configurations
+ * Generate avatar configurations
  */
 interface DefaultOptions {
-  sex: SexType[];
-  faceColor: string[];
-  earSize: EarSizeType[];
+  hairStyle: HairStyleType[];
   hairColor: string[];
-  hairStyleMan: HairStyleManType[];
-  hairStyleWoman: HairStyleWomanType[];
-  hatColor: string[];
-  hatStyle: HatStyleType[];
-  eyeBrowWoman: EyeBrowStyleType[];
+  headStyle: HeadStyleType[];
+  skinTone: string[];
   eyeStyle: EyeStyleType[];
-  glassesStyle: GlassesStyleType[];
-  noseStyle: NoseStyleType[];
   mouthStyle: MouthStyleType[];
-  shirtStyle: ShirtStyleType[];
-  shirtColor: string[];
-  bgColor: string[];
-  gradientBgColor: string[];
+  outfitStyle: OutfitStyleType[];
+  accentColor: string[];
+  accessoryStyle: AccessoryStyleType[];
 }
+
 export const defaultOptions: DefaultOptions = {
-  sex: Object.values(Sex),
-  faceColor: ['#F9C9B6', '#AC6651'],
-  earSize: Object.values(EarSize),
-  hairColor: [
-    '#000',
-    '#fff',
-    '#77311D',
-    '#FC909F',
-    '#D2EFF3',
-    '#506AF4',
-    '#F48150',
-  ],
-  hairStyleMan: Object.values(HairStyleMan),
-  hairStyleWoman: Object.values(HairStyleWoman),
-  hatColor: [
-    '#000',
-    '#fff',
-    '#77311D',
-    '#FC909F',
-    '#D2EFF3',
-    '#506AF4',
-    '#F48150',
-  ],
-  hatStyle: Object.values(HatStyle),
-  eyeBrowWoman: Object.values(EyeBrowStyle),
+  hairStyle: Object.values(HairStyle),
+  hairColor: getBaseColors(hairColors),
+  headStyle: Object.values(HeadStyle),
+  skinTone: getBaseColors(skinTones),
   eyeStyle: Object.values(EyeStyle),
-  glassesStyle: Object.values(GlassesStyle),
-  noseStyle: Object.values(NoseStyle),
   mouthStyle: Object.values(MouthStyle),
-  shirtStyle: Object.values(ShirtStyle),
-  shirtColor: ['#9287FF', '#6BD9E9', '#FC909F', '#F4D150', '#77311D'],
-  bgColor: [
-    '#9287FF',
-    '#6BD9E9',
-    '#FC909F',
-    '#F4D150',
-    '#E0DDFF',
-    '#D2EFF3',
-    '#FFEDEF',
-    '#FFEBA4',
-    '#506AF4',
-    '#F48150',
-    '#74D153',
-  ],
-  gradientBgColor: [
-    'linear-gradient(45deg, #178bff 0%, #ff6868 100%)',
-    'linear-gradient(45deg, #176fff 0%, #68ffef 100%)',
-    'linear-gradient(45deg, #ff1717 0%, #ffd368 100%)',
-    'linear-gradient(90deg, #36cd1c 0%, #68deff 100%)',
-    'linear-gradient(45deg, #3e1ccd 0%, #ff6871 100%)',
-    'linear-gradient(45deg, #1729ff 0%, #ff56f7 100%)',
-    'linear-gradient(45deg, #56b5f0 0%, #45ccb5 100%)',
-  ],
+  outfitStyle: Object.values(OutfitStyle),
+  accentColor: getBaseColors(accentColors),
+  accessoryStyle: Object.values(AccessoryStyle),
 };
+
 export const genConfig: GenConfigFunc = (userConfig = {}) => {
   const response = {} as Required<AvatarFullConfig>;
-  response.sex = userConfig.sex || pickRandomFromList(defaultOptions.sex);
-  response.faceColor =
-    userConfig.faceColor || pickRandomFromList(defaultOptions.faceColor);
-  response.earSize =
-    userConfig.earSize || pickRandomFromList(defaultOptions.earSize);
-  response.eyeStyle =
-    userConfig.eyeStyle || pickRandomFromList(defaultOptions.eyeStyle);
-  response.noseStyle =
-    userConfig.noseStyle || pickRandomFromList(defaultOptions.noseStyle);
-  response.mouthStyle =
-    userConfig.mouthStyle || pickRandomFromList(defaultOptions.mouthStyle);
-  response.shirtStyle =
-    userConfig.shirtStyle || pickRandomFromList(defaultOptions.shirtStyle);
-  response.glassesStyle =
-    userConfig.glassesStyle ||
-    pickRandomFromList(defaultOptions.glassesStyle, { usually: ['none'] });
 
   // Hair
-  let hairColorAvoidList: string[] = [];
-  let hairColorUsually: string[] = [];
-  if (!userConfig.hairColor) {
-    switch (response.sex) {
-      case 'woman': {
-        hairColorAvoidList =
-          (response.faceColor === defaultOptions.faceColor[1] && ['#77311D']) ||
-          [];
-        break;
-      }
-      case 'man': {
-        hairColorUsually = ['#000'];
-      }
-    }
-  }
+  response.hairStyle =
+    userConfig.hairStyle ||
+    pickRandomFromList(defaultOptions.hairStyle, {
+      usually: ['style01', 'style02', 'style03'],
+    });
+
   response.hairColor =
-    userConfig.hairColor ||
-    pickRandomFromList(defaultOptions.hairColor, {
-      avoidList: hairColorAvoidList,
-      usually: hairColorUsually,
-    });
+    userConfig.hairColor || pickRandomFromList(defaultOptions.hairColor);
 
-  let myHairStyle = userConfig.hairStyle;
-  if (!myHairStyle) {
-    switch (response.sex) {
-      case 'man': {
-        myHairStyle = pickRandomFromList(defaultOptions.hairStyleMan, {
-          usually: ['normal', 'thick'],
-        });
-        break;
-      }
-      case 'woman': {
-        myHairStyle = pickRandomFromList(defaultOptions.hairStyleWoman);
-        break;
-      }
-    }
-  }
-  response.hairStyle = myHairStyle;
+  // Head
+  response.headStyle =
+    userConfig.headStyle || pickRandomFromList(defaultOptions.headStyle);
 
-  // Hat
-  response.hatStyle =
-    userConfig.hatStyle ||
-    pickRandomFromList(defaultOptions.hatStyle, { usually: ['none'] });
-  response.hatColor =
-    userConfig.hatColor || pickRandomFromList(defaultOptions.hatColor);
-  const _hairOrHatColor =
-    (response.hatStyle === 'none' && response.hairColor) || response.hatColor;
+  response.skinTone =
+    userConfig.skinTone || pickRandomFromList(defaultOptions.skinTone);
 
-  // Eyebrow
-  if (userConfig.eyeBrowStyle) {
-    response.eyeBrowStyle = userConfig.eyeBrowStyle;
-  } else {
-    response.eyeBrowStyle =
-      response.sex === 'woman'
-        ? pickRandomFromList(defaultOptions.eyeBrowWoman)
-        : 'up';
-  }
+  // Eyes
+  response.eyeStyle =
+    userConfig.eyeStyle || pickRandomFromList(defaultOptions.eyeStyle);
 
-  // Shirt color
-  response.shirtColor =
-    userConfig.shirtColor ||
-    pickRandomFromList(defaultOptions.shirtColor, {
-      avoidList: [_hairOrHatColor],
-    });
+  // Mouth
+  response.mouthStyle =
+    userConfig.mouthStyle || pickRandomFromList(defaultOptions.mouthStyle);
 
-  // Background color
-  if (userConfig.isGradient) {
-    response.bgColor =
-      userConfig.bgColor || pickRandomFromList(defaultOptions.gradientBgColor);
-  } else {
-    response.bgColor =
-      userConfig.bgColor ||
-      pickRandomFromList(defaultOptions.bgColor, {
-        avoidList: [_hairOrHatColor, response.shirtColor],
-      });
+  // Outfit
+  response.outfitStyle =
+    userConfig.outfitStyle || pickRandomFromList(defaultOptions.outfitStyle);
+
+  response.accentColor =
+    userConfig.accentColor || pickRandomFromList(defaultOptions.accentColor);
+
+  // Accessories
+  response.accessoryStyle =
+    userConfig.accessoryStyle ||
+    pickRandomFromList(defaultOptions.accessoryStyle, { usually: ['none'] });
+
+  // Background gradient (optional)
+  if (userConfig.bgGradient) {
+    response.bgGradient = userConfig.bgGradient;
   }
 
   return response;

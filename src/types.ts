@@ -1,121 +1,172 @@
 import type { ViewStyle } from 'react-native';
 
-export const Sex = {
-  man: 'man',
-  woman: 'woman',
-} as const;
-
-export const EarSize = {
-  small: 'small',
-  big: 'big',
-} as const;
-
+// Hair Styles (33 variants)
 export const HairStyle = {
-  normal: 'normal',
-  thick: 'thick',
-  mohawk: 'mohawk',
-  womanLong: 'womanLong',
-  womanShort: 'womanShort',
-} as const;
-
-export const HairStyleMan = {
-  normal: 'normal',
-  thick: 'thick',
-  mohawk: 'mohawk',
-} as const;
-
-export const HairStyleWoman = {
-  normal: 'normal',
-  womanLong: 'womanLong',
-  womanShort: 'womanShort',
-} as const;
-
-export const HatStyle = {
-  beanie: 'beanie',
-  turban: 'turban',
+  style01: 'style01',
+  style02: 'style02',
+  style03: 'style03',
+  style04: 'style04',
+  style05: 'style05',
+  style06: 'style06',
+  style07: 'style07',
+  style08: 'style08',
+  style09: 'style09',
+  style10: 'style10',
+  style11: 'style11',
+  style12: 'style12',
+  style13: 'style13',
+  style14: 'style14',
+  style15: 'style15',
+  style16: 'style16',
+  style17: 'style17',
+  style18: 'style18',
+  style19: 'style19',
+  style20: 'style20',
+  style21: 'style21',
+  style22: 'style22',
+  style23: 'style23',
+  style24: 'style24',
+  style25: 'style25',
+  style26: 'style26',
+  style27: 'style27',
+  style28: 'style28',
+  style29: 'style29',
+  style30: 'style30',
+  style31: 'style31',
+  style32: 'style32',
   none: 'none',
 } as const;
 
+// Head Styles (8 variants)
+export const HeadStyle = {
+  head01: 'head01',
+  head02: 'head02',
+  head03: 'head03',
+  head04: 'head04',
+  head05: 'head05',
+  head06: 'head06',
+  head07: 'head07',
+  head08: 'head08',
+} as const;
+
+// Eye Styles (6 variants)
 export const EyeStyle = {
-  circle: 'circle',
-  oval: 'oval',
-  smile: 'smile',
+  normal: 'normal',
+  angry: 'angry',
+  sad: 'sad',
+  cynic: 'cynic',
+  closed: 'closed',
+  thin: 'thin',
 } as const;
 
-export const GlassesStyle = {
-  round: 'round',
-  square: 'square',
+// Mouth Styles (11 variants)
+export const MouthStyle = {
+  normalSmile1: 'normalSmile1',
+  normalSmile2: 'normalSmile2',
+  eat: 'eat',
+  openMouth: 'openMouth',
+  openTooth: 'openTooth',
+  sad: 'sad',
+  angry: 'angry',
+  whistle: 'whistle',
+  hate: 'hate',
+  nervous: 'nervous',
+  mouth11: 'mouth11',
+} as const;
+
+// Outfit Styles (25 variants)
+export const OutfitStyle = {
+  style01: 'style01',
+  style02: 'style02',
+  style03: 'style03',
+  style04: 'style04',
+  style05: 'style05',
+  style06: 'style06',
+  style07: 'style07',
+  style08: 'style08',
+  style09: 'style09',
+  style10: 'style10',
+  style11: 'style11',
+  style12: 'style12',
+  style13: 'style13',
+  style14: 'style14',
+  style15: 'style15',
+  style16: 'style16',
+  style17: 'style17',
+  style18: 'style18',
+  style19: 'style19',
+  style20: 'style20',
+  style21: 'style21',
+  style22: 'style22',
+  style23: 'style23',
+  style24: 'style24',
+  style25: 'style25',
+} as const;
+
+// Accessory Styles (19 variants + none)
+export const AccessoryStyle = {
+  beard1: 'beard1',
+  beard2: 'beard2',
+  beard3: 'beard3',
+  beard4: 'beard4',
+  moustache1: 'moustache1',
+  moustache2: 'moustache2',
+  moustache3: 'moustache3',
+  moustache4: 'moustache4',
+  waitressTie: 'waitressTie',
+  stylishGlasses: 'stylishGlasses',
+  roundedGlasses: 'roundedGlasses',
+  maskGoogle: 'maskGoogle',
+  mask: 'mask',
+  glasses: 'glasses',
+  futuristicGlasses: 'futuristicGlasses',
+  earphone: 'earphone',
+  cap: 'cap',
+  blush: 'blush',
   none: 'none',
 } as const;
 
-export const NoseStyle = {
-  short: 'short',
-  long: 'long',
-  round: 'round',
-} as const;
-
-export const MouthStyle = {
-  laugh: 'laugh',
-  smile: 'smile',
-  peace: 'peace',
-} as const;
-
-export const ShirtStyle = {
-  hoody: 'hoody',
-  short: 'short',
-  polo: 'polo',
-} as const;
-
-export const EyeBrowStyle = {
-  up: 'up',
-  upWoman: 'upWoman',
-} as const;
-
-export type SexType = typeof Sex[keyof typeof Sex];
-export type EarSizeType = typeof EarSize[keyof typeof EarSize];
-export type HatStyleType = typeof HatStyle[keyof typeof HatStyle];
+// Type exports
 export type HairStyleType = typeof HairStyle[keyof typeof HairStyle];
-export type HairStyleManType = typeof HairStyleMan[keyof typeof HairStyleMan];
-export type HairStyleWomanType =
-  typeof HairStyleWoman[keyof typeof HairStyleWoman];
+export type HeadStyleType = typeof HeadStyle[keyof typeof HeadStyle];
 export type EyeStyleType = typeof EyeStyle[keyof typeof EyeStyle];
-export type GlassesStyleType = typeof GlassesStyle[keyof typeof GlassesStyle];
-export type NoseStyleType = typeof NoseStyle[keyof typeof NoseStyle];
 export type MouthStyleType = typeof MouthStyle[keyof typeof MouthStyle];
-export type ShirtStyleType = typeof ShirtStyle[keyof typeof ShirtStyle];
-export type EyeBrowStyleType = typeof EyeBrowStyle[keyof typeof EyeBrowStyle];
+export type OutfitStyleType = typeof OutfitStyle[keyof typeof OutfitStyle];
+export type AccessoryStyleType = typeof AccessoryStyle[keyof typeof AccessoryStyle];
+
+// Color types
+export type HairColorType = string;
+export type SkinToneType = string;
+export type AccentColorType = string;
 
 export interface AvatarConfig {
-  sex?: SexType;
-  faceColor?: string;
-  earSize?: EarSizeType;
-  hairColor?: string;
   hairStyle?: HairStyleType;
-  hairColorRandom?: boolean;
-  hatColor?: string;
-  hatStyle?: HatStyleType;
+  hairColor?: HairColorType;
+  headStyle?: HeadStyleType;
+  skinTone?: SkinToneType;
   eyeStyle?: EyeStyleType;
-  glassesStyle?: GlassesStyleType;
-  noseStyle?: NoseStyleType;
   mouthStyle?: MouthStyleType;
-  shirtStyle?: ShirtStyleType;
-  shirtColor?: string;
-  bgColor?: string;
-  isGradient?: boolean;
+  outfitStyle?: OutfitStyleType;
+  accentColor?: AccentColorType;
+  accessoryStyle?: AccessoryStyleType;
+  bgGradient?: {
+    colors: string[];
+    start?: { x: number; y: number };
+    end?: { x: number; y: number };
+  };
 }
 
 export interface AvatarFullConfig extends AvatarConfig {
-  eyeBrowStyle?: EyeBrowStyleType;
+  // Extended config with defaults applied
 }
 
 export interface NiceAvatarProps extends AvatarConfig {
   style?: ViewStyle;
-  shape?: 'circle' | 'rounded' | 'square';
   size: number;
 }
 
 export type GenConfigFunc = (
-  config?: AvatarFullConfig
+  config?: Partial<AvatarFullConfig>
 ) => Required<AvatarFullConfig>;
 
 export declare const genConfig: GenConfigFunc;

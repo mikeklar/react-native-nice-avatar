@@ -1,19 +1,33 @@
 import React from 'react';
-import type { EyeStyleType } from 'src/types';
 
-import Circle from './circle';
-import Oval from './oval';
-import Smile from './smile';
+import Normal from './normal';
+import Angry from './angry';
+import Sad from './sad';
+import Cynic from './cynic';
+import Closed from './closed';
+import Thin from './thin';
 
-export default function eyes(props: { style: EyeStyleType }) {
+interface Props {
+  style: string;
+}
+
+export default function Eyes(props: Props) {
   const { style } = props;
+
   switch (style) {
-    case 'circle':
-      return <Circle />;
-    case 'smile':
-      return <Smile />;
-    case 'oval':
+    case 'normal':
+      return <Normal />;
+    case 'angry':
+      return <Angry />;
+    case 'sad':
+      return <Sad />;
+    case 'cynic':
+      return <Cynic />;
+    case 'closed':
+      return <Closed />;
+    case 'thin':
+      return <Thin />;
     default:
-      return <Oval />;
+      return <Normal />;
   }
 }

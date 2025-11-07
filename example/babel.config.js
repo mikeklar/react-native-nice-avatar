@@ -2,11 +2,26 @@ const path = require('path');
 const pak = require('../package.json');
 
 module.exports = function (api) {
-  api.cache(true);
+  // Don't cache during development to allow hot reload
+  const isDev = api.env(['development', 'test']);
+  if (isDev) {
+    api.cache(false);
+  } else {
+    api.cache(true);
+  }
 
   return {
-    presets: ['babel-preset-expo'],
+    presets: [
+      [
+        'babel-preset-expo',
+        {
+          jsxRuntime: 'automatic',
+          lazyImports: true,
+        },
+      ],
+    ],
     plugins: [
+      '@babel/plugin-transform-flow-strip-types',
       [
         'module-resolver',
         {

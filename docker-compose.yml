@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  expo-dev:
+    build: .
+    container_name: nice-avatar-dev
+    ports:
+      - "19000:19000"  # Expo DevTools
+      - "8081:8081"    # Metro Bundler (internal port)
+      - "19002:19002"  # Expo Web
+      - "19003:19003"  # Tunnel
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/example/node_modules
+    environment:
+      - NODE_ENV=development
+      - REACT_NATIVE_PACKAGER_HOSTNAME=${EXPO_HOSTNAME:-localhost}
+      - EXPO_USE_STATIC_MEDIA=true
+    stdin_open: true
+    tty: true

@@ -1,0 +1,204 @@
+time="2025-11-06T17:50:02-05:00" level=warning msg="/Users/michaelklar/GitHub/Nice Avatar/react-native-nice-avatar/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+#1 [internal] load local bake definitions
+#1 reading from stdin 619B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.19kB done
+#2 DONE 0.0s
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:18-alpine
+#4 DONE 0.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [ 1/10] FROM docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e
+#6 resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 7.19MB 1.6s done
+#7 DONE 1.6s
+
+#8 [ 2/10] WORKDIR /app
+#8 CACHED
+
+#9 [ 3/10] RUN apk add --no-cache     python3     make     g++     git     bash
+#9 CACHED
+
+#10 [ 4/10] COPY package.json ./
+#10 CACHED
+
+#11 [ 5/10] COPY package-lock.json* ./
+#11 CACHED
+
+#12 [ 6/10] RUN npm config set fetch-timeout 300000 &&     npm config set fetch-retry-mintimeout 20000 &&     npm config set fetch-retry-maxtimeout 120000 &&     npm install --legacy-peer-deps --no-optional 2>&1 | tail -50
+#12 CACHED
+
+#13 [ 7/10] COPY . .
+#13 DONE 7.7s
+
+#14 [ 8/10] WORKDIR /app/example
+#14 DONE 0.2s
+
+#15 [ 9/10] RUN npm install --legacy-peer-deps --no-optional 2>&1 | tail -50
+#15 13.75 npm warn config optional Use `--omit=optional` to exclude optional dependencies, or
+#15 13.75 npm warn config `--include=optional` to include them.
+#15 13.75 npm warn config
+#15 13.75 npm warn config       Default value does install optional deps unless otherwise omitted.
+#15 13.75 npm warn deprecated sudo-prompt@9.2.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+#15 13.75 
+#15 13.75 added 26 packages, removed 40 packages, changed 43 packages, and audited 1751 packages in 14s
+#15 13.75 
+#15 13.75 194 packages are looking for funding
+#15 13.75   run `npm fund` for details
+#15 13.75 
+#15 13.75 46 vulnerabilities (9 low, 11 moderate, 23 high, 3 critical)
+#15 13.75 
+#15 13.75 To address issues that do not require attention, run:
+#15 13.75   npm audit fix
+#15 13.75 
+#15 13.75 To address all issues (including breaking changes), run:
+#15 13.75   npm audit fix --force
+#15 13.75 
+#15 13.75 Run `npm audit` for details.
+#15 DONE 13.8s
+
+#16 [10/10] WORKDIR /app
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 15.0s done
+#17 exporting manifest sha256:85f5bfc1c73dc4829d958732bd5ad55c421ba303ecd71f535c8450011023a85d
+#17 exporting manifest sha256:85f5bfc1c73dc4829d958732bd5ad55c421ba303ecd71f535c8450011023a85d done
+#17 exporting config sha256:ad3368df890a8dc3db8b386bddb4a640b1270246ccc9fa54975b355b5f4f0a6f done
+#17 exporting attestation manifest sha256:4d64a7a706c3cfe95022b4bba37077e8d2c67fa12034c3bffa0cfc059c48d91e done
+#17 exporting manifest list sha256:5b85c3b473ce718d3b167198093702280255bfba0747ab43d48d98f181600856 done
+#17 naming to docker.io/library/react-native-nice-avatar-expo-dev:latest done
+#17 unpacking to docker.io/library/react-native-nice-avatar-expo-dev:latest
+#17 unpacking to docker.io/library/react-native-nice-avatar-expo-dev:latest 5.5s done
+#17 DONE 20.6s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ react-native-nice-avatar-expo-dev  Built
+ Network react-native-nice-avatar_default  Creating
+ Network react-native-nice-avatar_default  Created
+ Container nice-avatar-dev  Creating
+ Container nice-avatar-dev  Created
+Attaching to nice-avatar-dev
+nice-avatar-dev  | 
+nice-avatar-dev  | > react-native-nice-avatar-example@0.0.1 start
+nice-avatar-dev  | > expo start --web
+nice-avatar-dev  | 
+nice-avatar-dev  | [1G[0K[90mStarting project at /app/example[39m
+nice-avatar-dev  | Starting Metro Bundler
+nice-avatar-dev  | Starting Webpack on port 19006 in [4mdevelopment[24m mode.
+nice-avatar-dev  | (node:18) [DEP_WEBPACK_DEV_SERVER_CONSTRUCTOR] DeprecationWarning: Using 'compiler' as the first argument is deprecated. Please use 'options' as the first argument and 'compiler' as the second argument.
+nice-avatar-dev  | (Use `node --trace-deprecation ...` to show where the warning was created)
+nice-avatar-dev  | (node:18) [DEP_WEBPACK_DEV_SERVER_LISTEN] DeprecationWarning: 'listen' is deprecated. Please use the async 'start' or 'startCallback' method.
+nice-avatar-dev  | ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+nice-avatar-dev  | █ ▄▄▄▄▄ █▄▄▄ ▀ ▀█▄█ ▄▄▄▄▄ █
+nice-avatar-dev  | █ █   █ ██▄▀ █ ▀ ▄█ █   █ █
+nice-avatar-dev  | █ █▄▄▄█ ██▀▄ ▄▄██▀█ █▄▄▄█ █
+nice-avatar-dev  | █▄▄▄▄▄▄▄█ ▀▄█ ▀ ▀▄█▄▄▄▄▄▄▄█
+nice-avatar-dev  | █▄▄█  █▄█▀▄▀█▄██▀▀█▄▀▀█▀▀▄█
+nice-avatar-dev  | ██▄▀██▄▄ ▀▄██▄█ ▄█▄ ▄█▄▀▀ █
+nice-avatar-dev  | █▀ █ ▄▄▄▀█▄ █▀▄  ▀█▄▄▀█▀ ██
+nice-avatar-dev  | █ ▄ ▄▄▄▄   ▀█▀▀  ▀▄▀▀▄▄▀  █
+nice-avatar-dev  | █▄████▄▄▄▀▀▀ ▄██  ▄▄▄  ▄▀▄█
+nice-avatar-dev  | █ ▄▄▄▄▄ ██▀█▀▄ ▄▀ █▄█ ███ █
+nice-avatar-dev  | █ █   █ █ █ ▄▀ █ ▄  ▄▄ █  █
+nice-avatar-dev  | █ █▄▄▄█ █▀█▄ ▀ ██▄ █▄▄▀   █
+nice-avatar-dev  | █▄▄▄▄▄▄▄█▄██▄▄▄██▄▄▄██▄██▄█
+nice-avatar-dev  | 
+nice-avatar-dev  | › Metro waiting on [4mexp://localhost:8081[24m
+nice-avatar-dev  | › Scan the QR code above with Expo Go (Android) or the Camera app (iOS)
+nice-avatar-dev  | 
+nice-avatar-dev  | › Web is waiting on [4mhttp://localhost:19006[24m
+nice-avatar-dev  | 
+nice-avatar-dev  | › Using [36mExpo Go[39m
+nice-avatar-dev  | › Press [1ms[22m [2m│[22m switch to development build
+nice-avatar-dev  | 
+nice-avatar-dev  | › Press [1ma[22m [2m│[22m open Android
+nice-avatar-dev  | › Press [1mw[22m [2m│[22m open web
+nice-avatar-dev  | 
+nice-avatar-dev  | › Press [1mj[22m [2m│[22m open debugger
+nice-avatar-dev  | › Press [1mr[22m [2m│[22m reload app
+nice-avatar-dev  | › Press [1mm[22m [2m│[22m toggle menu
+nice-avatar-dev  | › Press [1mo[22m [2m│[22m open project code in your editor
+nice-avatar-dev  | 
+nice-avatar-dev  | › Press [1m?[22m [2m│[22m show all commands
+nice-avatar-dev  | 
+nice-avatar-dev  | Logs for your project will appear below.[2m Press Ctrl+C to exit.[22m
+nice-avatar-dev  | [1m[33mWARNING[39m[22m in [1m[0m[1m[36m../node_modules/react-native-linear-gradient/common.js[39m[0m[1m[90m:7:15[39m[1m[39m[22m
+nice-avatar-dev  | export 'requireNativeComponent' (imported as 'requireNativeComponent') was not found in 'react-native-web/dist/index' (possible exports: AccessibilityInfo, ActivityIndicator, Alert, Animated, AppRegistry, AppState, Appearance, BackHandler, Button, CheckBox, Clipboard, DeviceEventEmitter, Dimensions, Easing, FlatList, I18nManager, Image, ImageBackground, InteractionManager, Keyboard, KeyboardAvoidingView, LayoutAnimation, Linking, LogBox, Modal, NativeEventEmitter, NativeModules, PanResponder, Picker, PixelRatio, Platform, Pressable, ProgressBar, RefreshControl, SafeAreaView, ScrollView, SectionList, Share, StatusBar, StyleSheet, Switch, Text, TextInput, Touchable, TouchableHighlight, TouchableNativeFeedback, TouchableOpacity, TouchableWithoutFeedback, UIManager, Vibration, View, VirtualizedList, YellowBox, findNodeHandle, processColor, render, unmountComponentAtNode, unstable_createElement, useColorScheme, useLocaleContext, useWindowDimensions)
+nice-avatar-dev  | [0m [90m  5 |[39m
+nice-avatar-dev  |  [90m  6 |[39m [90m/* $FlowFixMe */[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m  7 |[39m [36mexport[39m [36mdefault[39m requireNativeComponent([32m'BVLinearGradient'[39m)[33m;[39m
+nice-avatar-dev  |  [90m    |[39m               [31m[1m^[22m[39m
+nice-avatar-dev  |  [90m  8 |[39m
+nice-avatar-dev  |  [90m  9 |[39m [36mexport[39m type [33mPoint[39m [33m=[39m $ReadOnly[33m<[39m{[33m|[39m x[33m:[39m number[33m,[39m y[33m:[39m number [33m|[39m}[33m>[39m[33m;[39m
+nice-avatar-dev  |  [90m 10 |[39m[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1m[31mERROR[39m[22m in [1m[0m[1m[36m../src/index.tsx[39m[0m[1m[90m:5[39m[1m[39m[22m
+nice-avatar-dev  | [31m[1mModule not found[22m[39m: Can't resolve '[32m@react-native-masked-view/masked-view[39m'
+nice-avatar-dev  | [0m [90m 3 |[39m [36mimport[39m { [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+nice-avatar-dev  |  [90m 4 |[39m [36mimport[39m [33mLinearGradient[39m [36mfrom[39m [32m'react-native-linear-gradient'[39m[33m;[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m 5 |[39m [36mimport[39m [33mMaskedView[39m [36mfrom[39m [32m'@react-native-masked-view/masked-view'[39m[33m;[39m
+nice-avatar-dev  |  [90m 6 |[39m
+nice-avatar-dev  |  [90m 7 |[39m [36mimport[39m type { [33mNiceAvatarProps[39m } [36mfrom[39m [32m'./types'[39m[33m;[39m
+nice-avatar-dev  |  [90m 8 |[39m [36mimport[39m { genConfig } [36mfrom[39m [32m'./utils'[39m[33m;[39m[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1m[31mERROR[39m[22m in [1m[0m[1m[36m./node_modules/expo-modules-core/build/uuid/uuid.web.js[39m[0m[1m[90m:9:8[39m[1m[39m[22m
+nice-avatar-dev  | [31m[1mModule not found[22m[39m: Can't resolve '[32mcrypto[39m'
+nice-avatar-dev  | [0m [90m  7 |[39m   [36mconst[39m cryptoObject [33m=[39m
+nice-avatar-dev  |  [90m  8 |[39m     [36mtypeof[39m crypto [33m===[39m [32m'undefined'[39m [33m||[39m [36mtypeof[39m crypto[33m.[39mrandomUUID [33m===[39m [32m'undefined'[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m  9 |[39m       [33m?[39m require([32m'crypto'[39m)
+nice-avatar-dev  |  [90m    |[39m        [31m[1m^[22m[39m
+nice-avatar-dev  |  [90m 10 |[39m       [33m:[39m crypto[33m;[39m
+nice-avatar-dev  |  [90m 11 |[39m
+nice-avatar-dev  |  [90m 12 |[39m   [36mif[39m ([33m![39mcryptoObject[33m?[39m[33m.[39mrandomUUID) {[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1mweb[39m[22m compiled with [1m[31m2 errors[39m[22m and [1m[33m1 warning[39m[22m
+nice-avatar-dev  | [1m[33mWARNING[39m[22m in [1m[0m[1m[36m../node_modules/react-native-linear-gradient/common.js[39m[0m[1m[90m:7:15[39m[1m[39m[22m
+nice-avatar-dev  | export 'requireNativeComponent' (imported as 'requireNativeComponent') was not found in 'react-native-web/dist/index' (possible exports: AccessibilityInfo, ActivityIndicator, Alert, Animated, AppRegistry, AppState, Appearance, BackHandler, Button, CheckBox, Clipboard, DeviceEventEmitter, Dimensions, Easing, FlatList, I18nManager, Image, ImageBackground, InteractionManager, Keyboard, KeyboardAvoidingView, LayoutAnimation, Linking, LogBox, Modal, NativeEventEmitter, NativeModules, PanResponder, Picker, PixelRatio, Platform, Pressable, ProgressBar, RefreshControl, SafeAreaView, ScrollView, SectionList, Share, StatusBar, StyleSheet, Switch, Text, TextInput, Touchable, TouchableHighlight, TouchableNativeFeedback, TouchableOpacity, TouchableWithoutFeedback, UIManager, Vibration, View, VirtualizedList, YellowBox, findNodeHandle, processColor, render, unmountComponentAtNode, unstable_createElement, useColorScheme, useLocaleContext, useWindowDimensions)
+nice-avatar-dev  | [0m [90m  5 |[39m
+nice-avatar-dev  |  [90m  6 |[39m [90m/* $FlowFixMe */[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m  7 |[39m [36mexport[39m [36mdefault[39m requireNativeComponent([32m'BVLinearGradient'[39m)[33m;[39m
+nice-avatar-dev  |  [90m    |[39m               [31m[1m^[22m[39m
+nice-avatar-dev  |  [90m  8 |[39m
+nice-avatar-dev  |  [90m  9 |[39m [36mexport[39m type [33mPoint[39m [33m=[39m $ReadOnly[33m<[39m{[33m|[39m x[33m:[39m number[33m,[39m y[33m:[39m number [33m|[39m}[33m>[39m[33m;[39m
+nice-avatar-dev  |  [90m 10 |[39m[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1m[31mERROR[39m[22m in [1m[0m[1m[36m../src/index.tsx[39m[0m[1m[90m:22:15[39m[1m[39m[22m
+nice-avatar-dev  | [31m[1mModule not found[22m[39m: Can't resolve '[32m@react-native-masked-view/masked-view[39m'
+nice-avatar-dev  | [0m [90m 20 |[39m [36mif[39m ([33mPlatform[39m[33m.[39m[33mOS[39m [33m!==[39m [32m'web'[39m) {
+nice-avatar-dev  |  [90m 21 |[39m   [33mLinearGradient[39m [33m=[39m require([32m'react-native-linear-gradient'[39m)[33m.[39m[36mdefault[39m[33m;[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m 22 |[39m   [33mMaskedView[39m [33m=[39m require([32m'@react-native-masked-view/masked-view'[39m)[33m.[39m[36mdefault[39m[33m;[39m
+nice-avatar-dev  |  [90m    |[39m               [31m[1m^[22m[39m
+nice-avatar-dev  |  [90m 23 |[39m }
+nice-avatar-dev  |  [90m 24 |[39m
+nice-avatar-dev  |  [90m 25 |[39m [36mconst[39m [33mReactNiceAvatar[39m[33m:[39m [33mFC[39m[33m<[39m[33mNiceAvatarProps[39m[33m>[39m [33m=[39m (props) [33m=>[39m {[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1m[31mERROR[39m[22m in [1m[0m[1m[36m./node_modules/expo-modules-core/build/uuid/uuid.web.js[39m[0m[1m[90m:9:8[39m[1m[39m[22m
+nice-avatar-dev  | [31m[1mModule not found[22m[39m: Can't resolve '[32mcrypto[39m'
+nice-avatar-dev  | [0m [90m  7 |[39m   [36mconst[39m cryptoObject [33m=[39m
+nice-avatar-dev  |  [90m  8 |[39m     [36mtypeof[39m crypto [33m===[39m [32m'undefined'[39m [33m||[39m [36mtypeof[39m crypto[33m.[39mrandomUUID [33m===[39m [32m'undefined'[39m
+nice-avatar-dev  | [31m[1m>[22m[39m[90m  9 |[39m       [33m?[39m require([32m'crypto'[39m)
+nice-avatar-dev  |  [90m    |[39m        [31m[1m^[22m[39m
+nice-avatar-dev  |  [90m 10 |[39m       [33m:[39m crypto[33m;[39m
+nice-avatar-dev  |  [90m 11 |[39m
+nice-avatar-dev  |  [90m 12 |[39m   [36mif[39m ([33m![39mcryptoObject[33m?[39m[33m.[39mrandomUUID) {[0m
+nice-avatar-dev  | 
+nice-avatar-dev  | [1mweb[39m[22m compiled with [1m[31m2 errors[39m[22m and [1m[33m1 warning[39m[22m
+Gracefully Stopping... press Ctrl+C again to force
+ Container nice-avatar-dev  Stopping
+ Container nice-avatar-dev  Stopped
+
