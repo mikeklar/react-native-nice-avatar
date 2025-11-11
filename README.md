@@ -13,13 +13,19 @@
 
 React Nice avatars but for React Native 📱
 
+With 102+ customizable SVG avatar components, you can create unique avatars by combining different head styles, hair styles, eye expressions, mouth shapes, outfits, and accessories.
+
+## Features
+
+- **102+ SVG Components**: 8 heads, 32 hair styles, 9 eyes, 11 mouths, 25 outfits, 18+ accessories
+- **Full Customization**: Control colors for hair, skin tone, and outfit accents
+- **No Native Dependencies**: Pure SVG rendering with react-native-svg
+- **TypeScript Support**: Complete type definitions included
+- **Web Compatible**: Works with react-native-web for browser rendering
+
 ## Credits
 
 This package is basically a fork from [react-nice-avatar](https://github.com/dapilab/react-nice-avatar), but intended for React Native.
-
-## Known issues
-
-isGradient prop isn't working see [#12](/../../issues/12)
 
 ## Installation
 
@@ -61,31 +67,40 @@ yarn add @zamplyy/react-native-nice-avatar
    <Avatar size={50} {...config} />
    ```
 
+4. Customize specific attributes (optional):
+
+   ```jsx
+   <Avatar
+     size={100}
+     headStyle="head01"
+     hairStyle="style01"
+     hairColor="#FF6B6B"
+     skinTone="#F7D7C4"
+     eyeStyle="normal"
+     mouthStyle="normalSmile1"
+     outfitStyle="style01"
+     accentColor="#FFD700"
+   />
+   ```
+
 ## Options
 
 The options can be passed into genConfig or as React props
 
-| key               | type      | default | accept                                       | tips                               |
-| ----------------- | --------- | ------- | -------------------------------------------- | ---------------------------------- |
-| `style`           | ViewStyle |         |                                              | Only for React Props               |
-| `size`            | number    |         |                                              | Only for React Props               |
-| `shape`           | string    | circle  | circle, rounded, square                      | Only for React Props               |
-| `sex`             | string    |         | man, woman                                   |                                    |
-| `faceColor`       | string    |         |                                              |                                    |
-| `earSize`         | string    |         | small, big                                   |                                    |
-| `hairColor`       | string    |         |                                              |                                    |
-| `hairStyle`       | string    |         | normal, thick, mohawk, womanLong, womanShort |                                    |
-| `hairColorRandom` | boolean   | false   |                                              | thick,mohawk default only be black |
-| `hatColor`        | string    |         |                                              |                                    |
-| `hatStyle`        | string    |         | none, beanie, turban                         | Usually is none                    |
-| `eyeStyle`        | string    |         | circle, oval, smile                          |                                    |
-| `glassesStyle`    | string    |         | none, round, square                          | Usually is none                    |
-| `noseStyle`       | string    |         | short, long, round                           |                                    |
-| `mouthStyle`      | string    |         | laugh, smile, peace                          |                                    |
-| `shirtStyle`      | string    |         | hoody, short, polo                           |                                    |
-| `shirtColor`      | string    |         |                                              |                                    |
-| `bgColor`         | string    |         |                                              |                                    |
-| `isGradient`      | boolean   | false   |                                              |                                    |
+| key                | type      | default     | accept                                                                                     | tips                      |
+| ------------------ | --------- | ----------- | ------------------------------------------------------------------------------------------ | ------------------------- |
+| `style`            | ViewStyle |             |                                                                                            | Only for React Props      |
+| `size`             | number    |             |                                                                                            | Only for React Props      |
+| `headStyle`        | string    | random      | head01, head02, ..., head08                                                               |                           |
+| `hairStyle`        | string    | random      | style01, style02, ..., style32, none                                                      | 32 unique hair styles    |
+| `hairColor`        | string    | random      | hex color code or color name                                                               | e.g., "#FF6B6B"          |
+| `skinTone`         | string    | "#F7D7C4"   | hex color code or color name                                                               | Head/face color          |
+| `eyeStyle`         | string    | random      | normal, angry, sad, cynic, closed, thin                                                   |                           |
+| `mouthStyle`       | string    | random      | normalSmile1, normalSmile2, eat, openMouth, openTooth, sad, angry, whistle, hate, nervous, mouth11 | 11 mouth expressions    |
+| `outfitStyle`      | string    | random      | style01, style02, ..., style25                                                             | 25 outfit styles         |
+| `accentColor`      | string    | random      | hex color code or color name                                                               | Outfit accent color      |
+| `accessoryStyle`   | string    | none        | beard1-4, moustache1-4, waitressTie, glasses, roundedGlasses, stylishGlasses, futuristicGlasses, maskGoogle, mask, earphone, cap, blush, none | 18+ accessories          |
+| `bgGradient`       | object    |             | { colors: string[], start?: Point, end?: Point }                                          | Background colors        |
 
 ## Contributing
 
@@ -99,3 +114,4 @@ MIT
 
 - Designer: [@Micah](https://www.figma.com/@Micah) on Figma
 - Figma files: [Avatar Illustration System](https://www.figma.com/community/file/829741575478342595)
+- DrawKit Illustrations: [Notion Style Avatar Creator](https://www.drawkit.com/illustrations/notion-style-avatar-creator) by [DrawKit](https://www.drawkit.com/)
